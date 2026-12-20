@@ -732,6 +732,8 @@ export class App {
   uniqueName(name, p) {
     const others = new Set(this.slots.filter((q) => q !== p).map((q) => q.name));
     if (!others.has(name)) return name;
+    // default names just take the next free number ("Spieler 2"), custom ones get a suffix ("Anna 2")
+    if (/^Spieler \d$/.test(name)) for (let k = 1; k < 10; k++) { const n = `Spieler ${k}`; if (!others.has(n)) return n; }
     for (let k = 2; k < 10; k++) { const n = `${name.slice(0, 10)} ${k}`; if (!others.has(n)) return n; }
     return name;
   }
@@ -778,6 +780,8 @@ export class App {
       // the host may have changed our colour (taken by someone else)
       const mine = fl.pl.find((p) => p.peer === myId);
       if (mine && mine.color !== this.netMe.color && fl.pl.some((p) => p.peer !== myId && p.color === this.netMe.color)) { this.netMe.color = mine.color; this.net.setMe(this.netMe); }
+      // ... or our name (two players called "Spieler 1"); not right after a rename of our own, the flow may still be older
+      if (mine && mine.name && mine.name !== this.netMe.name && performance.now() - (this.netRenamedAt || 0) > 2500) this.netMe.name = mine.name;
       if (key !== this.clientKey || this.state !== 'netlobby') {
         this.clientKey = key;
         if (this.runner) { this.disposeRunner(); this.returnToHub(); }
@@ -899,7 +903,7 @@ export class App {
   netRename() {
     const me = this.netMe;
     if (!me) return;
-    this.ui.showModal(S.nameModal(this, me.name, (v) => { me.name = v; this.netSaveMe(); this.lobbyScr?.render(); }));
+    this.ui.showModal(S.nameModal(this, me.name, (v) => { me.name = v; this.netRenamedAt = performance.now(); this.netSaveMe(); this.lobbyScr?.render(); }));
   }
 
   netLobbyMenu(action) {
