@@ -1,0 +1,18 @@
+{
+  "name": "chaos-cup",
+  "version": "1.0.0",
+  "description": "Chaos Cup – 3D-Partyspiel mit 10 Minispielen für bis zu vier Spieler (Browser, iPad, Mac)",
+  "scripts": {
+    "start": "python3 -m http.server 8080"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0",
+    "trystero": "^0.27.0"
+  },
+  "private": true,
+  "type": "module"
+}

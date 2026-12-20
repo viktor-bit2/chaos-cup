@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Chaos Cup</title>
+<meta name="claude:search" content="Chaos Cup ist ein 3D-Partyspiel mit zehn Minispielen für bis zu vier Spieler, lokal an einem Gerät oder online. Knuddelige Knubbel-Figuren rempeln, springen, sammeln und rennen um Punkte, mit Musik, Soundeffekten und Siegerpodest. Ähnlich wie Party-Minispielsammlungen; steuerbar per Touch, Tastatur oder Xbox-Controller.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1b1446">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Chaos Cup">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="vendor/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="src/ui/style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="ui"></div>
+<div id="touch"></div>
+<div id="loader">
+  <div class="loader-inner">
+    <div class="logo-big"><span class="l1">CHAOS</span><span class="l2">CUP</span></div>
+    <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+    <div class="loader-text" id="loaderText">Lade Spiel …</div>
+  </div>
+</div>
+<noscript>Chaos Cup braucht JavaScript.</noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
